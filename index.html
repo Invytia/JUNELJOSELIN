@@ -8,8 +8,11 @@
 <style>
 :root{--rosa:#E8A7B9;--claro:#FFF5F7;--pastel:#F9DCE4;--fuerte:#A8526E;--texto:#5A2A3C;--oro:#C9A06A}
 *{box-sizing:border-box}
-body{margin:0;background:var(--claro);color:var(--texto);font-family:Montserrat,sans-serif;text-align:center;overflow-x:hidden;line-height:1.6;overflow-wrap:break-word}
+body{margin:0;background:var(--claro);color:var(--texto);font-family:Montserrat,sans-serif;text-align:center;line-height:1.6;overflow-wrap:break-word}
 body.cerrado{overflow:hidden;height:100vh}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+main{width:100%;overflow:hidden}
 h1,h2,h3{margin:0;font-weight:400}
 .script{font-family:'Great Vibes',cursive;line-height:1.4;padding:.05em .2em}
 .serif{font-family:'Playfair Display',serif}
@@ -32,16 +35,16 @@ button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px #5a2a3
 /* Fotos siempre completas: sin recortes */
 .foto{display:block;width:100%;height:auto;border-radius:18px;border:7px solid #fff;box-shadow:0 18px 35px #5a2a3c2e}
 .marco{max-width:520px;margin:0 auto;padding:20px}
-#hero{padding:0 0 30px;overflow:hidden}
-#hero .fondo{position:absolute;inset:-30px;background:url(assets/1.jpg) center/cover;filter:blur(22px) opacity(.45)}
-#hero img{position:relative;display:block;width:100%;max-width:620px;height:auto;margin:0 auto;animation:zoom 2.2s ease both}
-@keyframes zoom{from{opacity:0;transform:scale(1.08);filter:blur(8px)}}
-#hero div{position:relative;margin:16px 14px 0;padding:14px;border-radius:30px;background:#ffffffd9}
-#hero h1{font-size:clamp(3.2rem,15vw,7rem)}
-
+#hero{padding:0 0 24px;background:var(--claro)}
+#hero .retrato{position:relative;max-width:620px;margin:0 auto;animation:entra 2s ease both}
+#hero img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+@keyframes entra{from{opacity:0;filter:blur(10px)}}
+#hero .titulo{position:relative;margin-top:-18vw;padding:0 12px;text-shadow:0 0 10px #fff,0 0 22px #fff}
+#hero h1{font-size:clamp(3.2rem,15vw,7rem);text-shadow:none;filter:drop-shadow(0 0 8px #fff)}
+@media(min-width:620px){#hero .titulo{margin-top:-110px}#hero img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 74%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(#000 74%,transparent);mask-composite:intersect}}
 .r{opacity:0;transform:translateY(45px) scale(.95);filter:blur(6px);transition:1.1s cubic-bezier(.2,.8,.2,1)}
-.r.izq{transform:translateX(-50px) rotate(-3deg)}
-.r.der{transform:translateX(50px) rotate(3deg)}
+.r.izq{transform:translateY(45px) rotate(-3deg) scale(.92)}
+.r.der{transform:translateY(45px) rotate(3deg) scale(.92)}
 .r.v{opacity:1;transform:none;filter:none}
 .letra{display:inline-block;opacity:0;transform:translateY(25px) rotate(8deg);transition:.6s}
 .v .letra{opacity:1;transform:none}
@@ -79,9 +82,8 @@ input,select,textarea{width:100%;max-width:400px;padding:15px;margin:6px 0;borde
 
 <main>
 <section id="hero">
-  <span class="fondo"></span>
-  <img src="assets/1.jpg" alt="Junel Joselin">
-  <div class="r">
+  <div class="retrato"><img src="assets/1.jpg" alt="Junel Joselin"></div>
+  <div class="titulo r">
     <p class="script" style="font-size:2.2rem;margin:0">Mis XV Años</p>
     <h1 class="script brillo">Junel Joselin</h1>
     <p class="serif" style="margin:0;font-size:1.2rem">30 de enero de 2027</p>
